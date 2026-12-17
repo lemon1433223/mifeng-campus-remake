@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F1F4FA">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>本地课表</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+</head>
+<body>
+  <div id="appBgRoot" aria-hidden="true">
+    <div id="bgSolid"></div>
+    <div id="bgGradient"></div>
+    <div id="bgWallpaper"></div>
+    <div id="bgDim"></div>
+  </div>
+  <div id="app"></div>
+  <div id="portal"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- 液态玻璃“极致档”边缘折射滤镜：feTurbulence + feDisplacementMap，仅作用于描边伪元素 -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="lgRefract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
